@@ -1,0 +1,18 @@
+{
+  "name": "Studio Unhas — Agenda & Caixa",
+  "short_name": "Studio Unhas",
+  "description": "Gestão de agendamentos, atendimentos e caixa real para manicure e pedicure.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F7",
+  "theme_color": "#B01746",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

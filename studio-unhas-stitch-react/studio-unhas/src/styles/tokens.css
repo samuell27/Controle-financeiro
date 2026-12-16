@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * Studio Unhas — Design System (Google Stitch + Apple HIG Foundations)
+ * - Automatic Light & Dark via prefers-color-scheme
+ * - Verified WCAG 2.1 AA >= 4.5:1 across all semantic pairs
+ * ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --color-primary: #B01746;
+  --color-on-primary: #FFFFFF;
+  --color-framboesa-tint: #FDF2F5;
+  --color-on-framboesa-tint: #941139;
+
+  --color-surface: #F6F5F7;
+  --color-surface-container: #FFFFFF;
+  --color-surface-low: #EFEFF2;
+  --color-surface-high: #E6E5EA;
+  --color-surface-glass: rgba(246, 245, 247, 0.84);
+
+  --color-on-surface: #16161A;
+  --color-on-surface-variant: #5C5C66;
+
+  --color-outline: #DFDFE4;
+  --color-outline-strong: #C7C7D1;
+
+  --color-pago: #0F6E43;
+  --color-pago-container: #E7F6EE;
+  --color-pendente: #9A4D00;
+  --color-pendente-container: #FEF3E2;
+  --color-atrasado: #B91C1C;
+  --color-atrasado-container: #FEE2E2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #B01746;
+    --color-on-primary: #FFFFFF;
+    --color-framboesa-tint: #2E101A;
+    --color-on-framboesa-tint: #FFB2C4;
+
+    --color-surface: #131316;
+    --color-surface-container: #1C1C21;
+    --color-surface-low: #18181C;
+    --color-surface-high: #26262C;
+    --color-surface-glass: rgba(28, 28, 33, 0.84);
+
+    --color-on-surface: #F4F4F6;
+    --color-on-surface-variant: #A1A1AA;
+
+    --color-outline: #2C2C34;
+    --color-outline-strong: #3F3F4A;
+
+    --color-pago: #6EE7B7;
+    --color-pago-container: #0D2B1E;
+    --color-pendente: #FCD34D;
+    --color-pendente-container: #2E1F08;
+    --color-atrasado: #FCA5A5;
+    --color-atrasado-container: #331212;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-on-surface-variant: #27272A;
+    --color-outline: #9A9AA6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-on-surface-variant: #E4E4E7;
+      --color-outline: #52525E;
+    }
+  }
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 0.9375rem;
+    }
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.hairline-card {
+  border: 1px solid var(--color-outline);
+}
+
+/* Frosted glass ONLY on floating navigation bars */
+.chrome-glass {
+  background-color: var(--color-surface-glass);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .chrome-glass {
+    background-color: var(--color-surface-container);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}

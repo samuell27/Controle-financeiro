@@ -1,0 +1,51 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          '"SF Pro Text"',
+          '"SF Pro Display"',
+          '"Inter"',
+          'system-ui',
+          'sans-serif',
+        ],
+      },
+      colors: {
+        primary: 'var(--color-primary)',
+        'on-primary': 'var(--color-on-primary)',
+        'framboesa-tint': 'var(--color-framboesa-tint)',
+        'on-framboesa-tint': 'var(--color-on-framboesa-tint)',
+        surface: 'var(--color-surface)',
+        'surface-container': 'var(--color-surface-container)',
+        'surface-low': 'var(--color-surface-low)',
+        'surface-high': 'var(--color-surface-high)',
+        'on-surface': 'var(--color-on-surface)',
+        'on-surface-variant': 'var(--color-on-surface-variant)',
+        outline: 'var(--color-outline)',
+        'outline-strong': 'var(--color-outline-strong)',
+        pago: 'var(--color-pago)',
+        'pago-container': 'var(--color-pago-container)',
+        pendente: 'var(--color-pendente)',
+        'pendente-container': 'var(--color-pendente-container)',
+        atrasado: 'var(--color-atrasado)',
+        'atrasado-container': 'var(--color-atrasado-container)',
+        'pix-bar': '#0F6E43',
+        'credito-bar': '#2563EB',
+        'debito-bar': '#0891B2',
+        'dinheiro-bar': '#6D28D9',
+      },
+      borderRadius: {
+        sm: '8px',
+        DEFAULT: '12px',
+        md: '12px',
+        lg: '16px',
+        xl: '20px',
+      },
+    },
+  },
+  plugins: [],
+};
